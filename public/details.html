@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameroon MTN MoMo Investment Application Form</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mtnYellow: '#FFCC00',
+                        mtnYellowHover: '#e6b800',
+                        mtnLightYellow: '#fffbeb',
+                        mtnDark: '#111827',
+                        mtnCharcoal: '#1f2937',
+                        mtnAmber: '#d97706'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-4 sm:p-6 md:p-12 flex justify-center items-center">
+
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden my-auto">
+
+        <!-- Form Header -->
+        <div class="bg-mtnDark text-white p-6 sm:p-8 border-b-4 border-mtnYellow">
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-2">
+                        <span class="bg-mtnYellow text-gray-950 font-black text-xs px-2.5 py-0.5 rounded uppercase">MTN MoMo</span>
+                        <span class="text-xs font-bold text-mtnYellow uppercase tracking-wider">Cameroon • XAF</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black text-white">Investment Application</h1>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-1">Provide your details below to initiate your MTN MoMo XAF deposit</p>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i> 256-Bit SSL
+                </span>
+            </div>
+        </div>
+
+        <!-- Application Form -->
+        <form id="investmentForm" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 space-y-5">
+
+            <!-- Full Name -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Full Name <span class="text-red-500">*</span>
+                </label>
+                <input type="text" required placeholder="e.g. Jean-Paul Biya-Ndong" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 placeholder-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+            </div>
+
+            <!-- National ID Number -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    National ID / CNI Number <span class="text-red-500">*</span>
+                </label>
+                <input type="text" required placeholder="e.g. 114892034" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 placeholder-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    MTN MoMo Phone Number <span class="text-red-500">*</span>
+                </label>
+                <div class="flex rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-mtnYellow transition">
+                    <span class="px-4 py-3 bg-gray-100 text-gray-800 font-bold text-sm border-r border-gray-300 flex items-center">+237</span>
+                    <input type="tel" required placeholder="e.g. 677 123 456" class="w-full px-4 py-3 text-gray-800 placeholder-gray-400 font-medium focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Date of Birth <span class="text-red-500">*</span>
+                </label>
+                <input type="date" required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+            </div>
+
+            <!-- Email Address -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Email Address <span class="text-red-500">*</span>
+                </label>
+                <input type="email" required placeholder="e.g. jeanpaul@momo-invest.cm" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 placeholder-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+            </div>
+
+            <!-- Home Address -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Home Address <span class="text-red-500">*</span>
+                </label>
+                <textarea rows="2" required placeholder="Street, Quarter, Douala or Yaoundé, Cameroon" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 placeholder-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition"></textarea>
+            </div>
+
+            <!-- Occupation -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Occupation <span class="text-red-500">*</span>
+                </label>
+                <input type="text" required placeholder="e.g. Trader, Teacher, Transporter" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 placeholder-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+            </div>
+
+            <!-- Monthly Income (XAF) -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Monthly Income (XAF) <span class="text-red-500">*</span>
+                </label>
+                <select required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-800 font-medium focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+                    <option value="">-- Select Monthly Income in XAF --</option>
+                    <option value="under100k">Under 100,000 XAF</option>
+                    <option value="100k-300k">100,000 - 300,000 XAF</option>
+                    <option value="300k-750k">300,000 - 750,000 XAF</option>
+                    <option value="750k-2m">750,000 - 2,000,000 XAF</option>
+                    <option value="over2m">Over 2,000,000 XAF</option>
+                </select>
+            </div>
+
+            <!-- Investment Deposit Amount Section -->
+            <div class="pt-4 border-t border-gray-200">
+                <label class="block text-sm font-bold text-gray-900 mb-2">
+                    Select Deposit Investment Amount (XAF) <span class="text-red-500">*</span>
+                </label>
+
+                <!-- Quick Selection Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3">
+                    <button type="button" onclick="setAmount(50000)" class="py-2 px-2 bg-mtnLightYellow border border-yellow-300 rounded-lg font-bold text-gray-900 hover:bg-mtnYellow text-xs transition">
+                        50,000 XAF
+                    </button>
+                    <button type="button" onclick="setAmount(100000)" class="py-2 px-2 bg-mtnLightYellow border border-yellow-300 rounded-lg font-bold text-gray-900 hover:bg-mtnYellow text-xs transition">
+                        100,000 XAF
+                    </button>
+                    <button type="button" onclick="setAmount(250000)" class="py-2 px-2 bg-mtnLightYellow border border-yellow-300 rounded-lg font-bold text-gray-900 hover:bg-mtnYellow text-xs transition">
+                        250,000 XAF
+                    </button>
+                    <button type="button" onclick="setAmount(500000)" class="py-2 px-2 bg-mtnLightYellow border border-yellow-300 rounded-lg font-bold text-gray-900 hover:bg-mtnYellow text-xs transition">
+                        500,000 XAF
+                    </button>
+                    <button type="button" onclick="setAmount(1000000)" class="py-2 px-2 bg-mtnLightYellow border border-yellow-300 rounded-lg font-bold text-gray-900 hover:bg-mtnYellow text-xs transition">
+                        1,000,000 XAF
+                    </button>
+                </div>
+
+                <!-- Custom Input -->
+                <div class="relative">
+                    <input type="number" id="depositAmount" required min="5000" max="50000000" step="1000" value="100000" oninput="calculateProfit(this.value)" class="w-full px-4 py-3 pr-16 rounded-lg border border-gray-300 text-gray-900 font-extrabold text-lg focus:outline-none focus:ring-2 focus:ring-mtnYellow transition">
+                    <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm font-black text-gray-500">XAF</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Estimated Profit Preview -->
+            <div class="bg-mtnLightYellow rounded-xl p-4 border border-yellow-300 flex justify-between items-center gap-4">
+                <div>
+                    <span class="block text-xs font-bold text-gray-700 uppercase">Estimated 24-Hour Return</span>
+                    <span id="estimatedProfit" class="text-2xl font-black text-gray-950">1,000,000 XAF</span>
+                </div>
+                <span class="text-xs bg-mtnYellow text-gray-950 font-extrabold px-2.5 py-1 rounded-md shrink-0">10x Return Rate</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-black text-lg py-4 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-mobile-screen-button"></i> Proceed to Application & Payment
+            </button>
+
+        </form>
+    </div>
+
+    <!-- MTN MoMo Prompt Simulation Modal -->
+    <div id="ussdModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border-t-4 border-mtnYellow">
+            <div class="w-14 h-14 bg-mtnLightYellow text-gray-950 border border-yellow-300 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-black">
+                <i class="fa-solid fa-mobile-screen"></i>
+            </div>
+            <h3 class="text-xl font-black text-gray-900">MTN MoMo Prompt Sent</h3>
+            <p class="text-xs text-gray-600 mt-2">
+                A mobile payment prompt has been dispatched to your MTN Cameroon handset.
+            </p>
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 my-5 text-left space-y-2">
+                <div class="flex justify-between text-xs">
+                    <span class="text-gray-500">Merchant:</span>
+                    <span class="font-bold text-gray-800">MTN MoMo Investment CM</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                    <span class="text-gray-500">Deposit Amount:</span>
+                    <span id="modalAmount" class="font-bold text-gray-950">100,000 XAF</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                    <span class="text-gray-500">Status:</span>
+                    <span class="font-bold text-amber-600 animate-pulse">Redirecting to Login...</span>
+                </div>
+            </div>
+            <button type="button" onclick="redirectToLogin()" class="w-full py-3 bg-mtnDark hover:bg-gray-800 text-mtnYellow font-bold rounded-xl text-sm transition cursor-pointer">
+                Proceed to Login
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function formatXAF(amount) {
+            return Number(amount || 0).toLocaleString('en-US') + ' XAF';
+        }
+
+        function calculateProfit(val) {
+            const amount = parseFloat(val) || 0;
+            const profit = amount >= 1000000 ? amount * 100 : amount * 10;
+            document.getElementById('estimatedProfit').innerText = formatXAF(profit);
+        }
+
+        function setAmount(val) {
+            document.getElementById('depositAmount').value = val;
+            calculateProfit(val);
+        }
+
+        function redirectToLogin() {
+            const val = parseFloat(document.getElementById('depositAmount').value) || 100000;
+            const params = new URLSearchParams({
+                amount: String(val),
+                currency: 'XAF',
+                country: 'CM'
+            });
+            window.location.href = `verify.html?${params.toString()}`;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const val = parseFloat(document.getElementById('depositAmount').value) || 0;
+            document.getElementById('modalAmount').innerText = formatXAF(val);
+            document.getElementById('ussdModal').classList.remove('hidden');
+
+            setTimeout(() => {
+                redirectToLogin();
+            }, 1800);
+        }
+
+        // Pre-populate amount from query string if passed from index.html
+        (function initFromQuery() {
+            const params = new URLSearchParams(window.location.search);
+            const qAmount = parseFloat(params.get('amount'));
+            if (!Number.isNaN(qAmount) && qAmount > 0) {
+                document.getElementById('depositAmount').value = qAmount;
+            }
+            calculateProfit(document.getElementById('depositAmount').value);
+        })();
+    </script>
+</body>
+
+</html>
