@@ -141,7 +141,7 @@
 
                 <!-- Desktop Quick Action + Mobile Menu Button -->
                 <div class="flex items-center space-x-3">
-                    <button type="button" onclick="openPortalModal('login')" class="hidden sm:inline-flex items-center space-x-2 bg-mtnDark hover:bg-gray-800 text-mtnYellow text-xs font-extrabold px-4 py-2.5 rounded-xl transition shadow">
+                    <button type="button" onclick="redirectToDetails({ action: 'login' })" class="hidden sm:inline-flex items-center space-x-2 bg-mtnDark hover:bg-gray-800 text-mtnYellow text-xs font-extrabold px-4 py-2.5 rounded-xl transition shadow">
                         <i class="fa-solid fa-user-shield"></i>
                         <span>Investor Login</span>
                     </button>
@@ -160,7 +160,7 @@
             <a href="#simulator" onclick="switchTerminalTab('deposit'); toggleMobileMenu()" class="block py-2.5 text-base font-medium text-gray-800 hover:text-mtnAmber border-b border-gray-100">Deposit</a>
             <a href="#simulator" onclick="switchTerminalTab('withdraw'); toggleMobileMenu()" class="block py-2.5 text-base font-medium text-gray-800 hover:text-mtnAmber border-b border-gray-100">Withdraw</a>
             <a href="#contact" onclick="toggleMobileMenu()" class="block py-2.5 text-base font-medium text-gray-800 hover:text-mtnAmber border-b border-gray-100">Contact Us</a>
-            <button type="button" onclick="toggleMobileMenu(); openPortalModal('login')" class="w-full mt-2 bg-mtnYellow text-gray-950 font-extrabold py-3 rounded-xl shadow">
+            <button type="button" onclick="redirectToDetails({ action: 'login' })" class="w-full mt-2 bg-mtnYellow text-gray-950 font-extrabold py-3 rounded-xl shadow">
                 Investor Login
             </button>
         </div>
@@ -215,13 +215,13 @@
 
                     <!-- Call To Action Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
-                        <button type="button" onclick="openPortalModal('invest', 300000, 'Starter Plan')" class="w-full sm:w-auto bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold text-lg px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition transform active:scale-95 flex items-center justify-center space-x-3">
+                        <button type="button" onclick="redirectToDetails({ action: 'invest', amount: 300000, tier: 'Starter Plan' })" class="w-full sm:w-auto bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold text-lg px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition transform active:scale-95 flex items-center justify-center space-x-3">
                             <span>Start Investing Now</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
-                        <a href="#custom-calculator" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-bold text-lg px-6 py-4 rounded-xl border border-white/20 backdrop-blur transition text-center">
+                        <button type="button" onclick="redirectToDetails({ action: 'calculate', amount: getCurrentCalcAmount(), tier: 'Custom Calculator' })" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-bold text-lg px-6 py-4 rounded-xl border border-white/20 backdrop-blur transition text-center">
                             Calculate Profit
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -317,7 +317,7 @@
                     </div>
                     <h3 class="text-2xl font-black text-gray-950">Ready to Multiply Your Shillings?</h3>
                     <p class="text-gray-600 text-xs sm:text-sm">Select a UGX investment tier today and experience instant payout delivery to your MTN MoMo Uganda line.</p>
-                    <button type="button" onclick="openPortalModal('invest', 300000, 'Starter Plan')" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold py-4 rounded-xl shadow-lg transition transform active:scale-95">
+                    <button type="button" onclick="redirectToDetails({ action: 'invest', amount: 300000, tier: 'Starter Plan' })" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold py-4 rounded-xl shadow-lg transition transform active:scale-95">
                         Start Investing Now
                     </button>
                 </div>
@@ -357,7 +357,7 @@
                             <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Zero Platform Transaction Fee</li>
                         </ul>
                     </div>
-                    <button type="button" onclick="openPortalModal('invest', 300000, 'Starter Plan')" class="w-full bg-mtnDark hover:bg-gray-800 text-mtnYellow font-extrabold py-3.5 rounded-xl transition shadow">
+                    <button type="button" onclick="redirectToDetails({ action: 'invest', amount: 300000, tier: 'Starter Plan' })" class="w-full bg-mtnDark hover:bg-gray-800 text-mtnYellow font-extrabold py-3.5 rounded-xl transition shadow">
                         Invest 300,000 UGX Now
                     </button>
                 </div>
@@ -384,7 +384,7 @@
                             <li class="flex items-center"><i class="fa-solid fa-check text-mtnYellow mr-2"></i> Zero Processing Fee</li>
                         </ul>
                     </div>
-                    <button type="button" onclick="openPortalModal('invest', 1500000, 'Growth Plan')" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold py-3.5 rounded-xl transition shadow-lg">
+                    <button type="button" onclick="redirectToDetails({ action: 'invest', amount: 1500000, tier: 'Growth Plan' })" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold py-3.5 rounded-xl transition shadow-lg">
                         Invest 1,500,000 UGX Now
                     </button>
                 </div>
@@ -408,7 +408,7 @@
                             <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> VIP Concierge Support</li>
                         </ul>
                     </div>
-                    <button type="button" onclick="openPortalModal('invest', 6000000, 'VIP Platinum Tier')" class="w-full bg-mtnDark hover:bg-gray-800 text-mtnYellow font-extrabold py-3.5 rounded-xl transition shadow">
+                    <button type="button" onclick="redirectToDetails({ action: 'invest', amount: 6000000, tier: 'VIP Platinum Tier' })" class="w-full bg-mtnDark hover:bg-gray-800 text-mtnYellow font-extrabold py-3.5 rounded-xl transition shadow">
                         Invest 6,000,000 UGX Now
                     </button>
                 </div>
@@ -550,7 +550,7 @@
                     <span class="text-mtnAmber text-xs font-extrabold uppercase tracking-widest bg-mtnLightYellow px-3 py-1 rounded-full border border-yellow-300">Contact Us</span>
                     <h2 class="text-3xl font-black text-gray-900">24/7 Uganda Investor Support Desk</h2>
                     <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        Need assistance verifying an MTN MoMo Uganda deposit, updating your payout handset, or choosing a UGX tier? Send a quick message or open your investor portal.
+                        Need assistance verifying an MTN MoMo Uganda deposit, updating your payout handset, or choosing a UGX tier? Send a quick message or open your investor support portal.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
                         <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
@@ -561,6 +561,12 @@
                             <p class="font-bold text-gray-900 uppercase mb-1"><i class="fa-solid fa-phone-volume text-green-600 mr-1.5"></i> Hotline & SLA</p>
                             <p class="text-gray-600">+256 770 000 000 • Under 5 Mins • 24/7 UGX Desk</p>
                         </div>
+                    </div>
+                    <div class="pt-1">
+                        <button type="button" onclick="redirectToDetails({ action: 'support', tier: '24/7 Support Desk' })" class="inline-flex items-center space-x-2 bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold text-xs px-5 py-3 rounded-xl transition shadow">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Open Support Portal</span>
+                        </button>
                     </div>
                 </div>
 
@@ -607,75 +613,24 @@
         </div>
     </footer>
 
-    <!-- INTERACTIVE INVESTOR PORTAL & TRANSACTION CONFIRMATION MODAL -->
-    <div id="portalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-gray-950 text-white border border-mtnYellow/40 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button type="button" onclick="closePortalModal()" aria-label="Close modal" class="absolute top-5 right-5 text-gray-400 hover:text-white p-2">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-
-            <div class="flex items-center space-x-2 mb-4">
-                <span class="text-sm font-black bg-mtnYellow text-gray-950 px-2 py-0.5 rounded">MTN</span>
-                <span id="modalBadge" class="text-xs font-bold uppercase tracking-wider text-mtnYellow">Investor Gateway</span>
-            </div>
-
-            <h3 id="modalTitle" class="text-2xl font-black text-white">Sign In to Your MoMo Account</h3>
-            <p id="modalSubtitle" class="text-xs text-gray-400 mt-1 leading-relaxed">
-                Enter your registered Uganda MTN MoMo line (077 / 078 / 076) and 5-digit PIN to continue.
-            </p>
-
-            <!-- Summary Box (shown when an amount/tier is selected) -->
-            <div id="modalSummaryBox" class="hidden my-5 p-4 rounded-2xl bg-gray-900 border border-yellow-400/30 space-y-2 text-xs">
-                <div class="flex justify-between">
-                    <span class="text-gray-400">Action Type:</span>
-                    <span id="summaryAction" class="font-bold text-white">Investment Deposit</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-gray-400">Selected Tier:</span>
-                    <span id="summaryTier" class="font-bold text-mtnYellow">Starter Plan</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-gray-400">Amount (UGX):</span>
-                    <span id="summaryAmount" class="font-black text-white">300,000 UGX</span>
-                </div>
-                <div id="summaryReturnRow" class="flex justify-between pt-2 border-t border-gray-800">
-                    <span class="text-gray-400">Projected Return:</span>
-                    <span id="summaryReturn" class="font-black text-green-400">3,000,000 UGX</span>
-                </div>
-            </div>
-
-            <form id="modalAuthForm" onsubmit="submitPortalModal(event)" class="space-y-4 mt-4">
-                <div>
-                    <label for="modalPhoneInput" class="block text-xs font-bold text-gray-300 mb-1">Uganda MTN MoMo Number</label>
-                    <input id="modalPhoneInput" type="tel" required placeholder="+256 77X XXX XXX" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-white text-sm focus:outline-none focus:border-mtnYellow">
-                </div>
-                <div>
-                    <label for="modalPinInput" class="block text-xs font-bold text-gray-300 mb-1">Account Access Code / PIN</label>
-                    <input id="modalPinInput" type="password" required maxlength="6" placeholder="•••••" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-white text-sm focus:outline-none focus:border-mtnYellow">
-                </div>
-                <button type="submit" id="modalSubmitBtn" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold py-3.5 rounded-xl transition shadow-lg">
-                    Authorize & Continue
-                </button>
-            </form>
-
-            <!-- Confirmation Receipt State -->
-            <div id="modalReceiptState" class="hidden text-center py-4 space-y-4">
-                <div class="w-16 h-16 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto border border-green-500/40">
-                    <i class="fa-solid fa-circle-check text-3xl"></i>
-                </div>
-                <h4 id="receiptHeading" class="text-xl font-black text-white">Request Dispatched!</h4>
-                <p id="receiptMessage" class="text-xs text-gray-300 leading-relaxed"></p>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl p-3 text-xs font-mono text-mtnYellow" id="receiptRef">
-                    REF: UG-MOMO-849201
-                </div>
-                <button type="button" onclick="closePortalModal()" class="w-full bg-mtnYellow hover:bg-mtnYellowHover text-gray-950 font-extrabold py-3 rounded-xl transition">
-                    Done
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
+        /**
+         * Build query string and redirect directly to details.html
+         */
+        function redirectToDetails(params = {}) {
+            const searchParams = new URLSearchParams();
+            searchParams.set('currency', 'UGX');
+            searchParams.set('country', 'UG');
+
+            Object.entries(params).forEach(([key, value]) => {
+                if (value !== undefined && value !== null && String(value).trim() !== '') {
+                    searchParams.set(key, String(value).trim());
+                }
+            });
+
+            window.location.href = `details.html?${searchParams.toString()}`;
+        }
+
         /**
          * Format numeric values in Ugandan Shillings (UGX)
          */
@@ -689,6 +644,13 @@
          */
         function getMultiplierForAmount(amount) {
             return amount >= 6000000 ? 100 : 10;
+        }
+
+        /**
+         * Get current valid investment amount from the calculator input
+         */
+        function getCurrentCalcAmount() {
+            return Math.max(30000, Number(document.getElementById('manualAmountInput').value) || 600000);
         }
 
         /**
@@ -756,12 +718,18 @@
         }
 
         /**
-         * Open portal modal with the currently calculated custom amount
+         * Redirect to details.html with the currently calculated custom amount
          */
         function investCalculatedAmount() {
-            const amount = Math.max(30000, Number(document.getElementById('manualAmountInput').value) || 600000);
+            const amount = getCurrentCalcAmount();
+            const multiplier = getMultiplierForAmount(amount);
             const tierName = amount >= 6000000 ? 'VIP Platinum Custom' : amount >= 1500000 ? 'Growth Custom' : 'Starter Custom';
-            openPortalModal('invest', amount, tierName);
+            redirectToDetails({
+                action: 'invest',
+                amount: amount,
+                expectedReturn: amount * multiplier,
+                tier: tierName
+            });
         }
 
         /**
@@ -787,7 +755,7 @@
         }
 
         /**
-         * Handle Deposit or Withdraw terminal form submission
+         * Handle Deposit or Withdraw terminal form submission and redirect to details.html
          */
         function handleTerminalSubmit(event, mode) {
             event.preventDefault();
@@ -800,135 +768,40 @@
                     3000000: 'Popular Tier',
                     6000000: 'VIP Platinum Tier'
                 };
-                openPortalModal('invest', amount, tierMap[amount] || 'Custom Tier', phone);
+                redirectToDetails({
+                    action: 'deposit',
+                    amount: amount,
+                    tier: tierMap[amount] || 'Custom Tier',
+                    phone: phone
+                });
             } else {
                 const phone = document.getElementById('withdrawPhoneInput').value.trim();
                 const amount = Number(document.getElementById('withdrawAmountInput').value);
-                openPortalModal('withdraw', amount, 'Direct MoMo Payout', phone);
+                redirectToDetails({
+                    action: 'withdraw',
+                    amount: amount,
+                    tier: 'Direct MoMo Payout',
+                    phone: phone
+                });
             }
         }
 
         /**
-         * Handle Contact Us support form submission
+         * Handle Contact Us support form submission and redirect to details.html
          */
         function handleSupportSubmit(event) {
             event.preventDefault();
             const name = document.getElementById('contactName').value.trim();
             const phone = document.getElementById('contactPhone').value.trim();
-            openPortalModal('support', null, 'Support Ticket', phone, name);
-            event.target.reset();
+            const message = document.getElementById('contactMessage').value.trim();
+            redirectToDetails({
+                action: 'support',
+                tier: '24/7 Support Desk',
+                name: name,
+                phone: phone,
+                message: message
+            });
         }
-
-        let currentModalContext = { mode: 'login', amount: 0, tier: '' };
-
-        /**
-         * Open interactive Investor Portal & Transaction Modal
-         */
-        function openPortalModal(mode = 'login', amount = null, tier = '', prefillPhone = '', contactName = '') {
-            currentModalContext = { mode, amount, tier };
-
-            const modal = document.getElementById('portalModal');
-            const authForm = document.getElementById('modalAuthForm');
-            const receiptState = document.getElementById('modalReceiptState');
-            const summaryBox = document.getElementById('modalSummaryBox');
-            const returnRow = document.getElementById('summaryReturnRow');
-            const phoneInput = document.getElementById('modalPhoneInput');
-            const pinInput = document.getElementById('modalPinInput');
-
-            pinInput.value = '';
-            if (prefillPhone) {
-                phoneInput.value = prefillPhone;
-            }
-
-            if (mode === 'support') {
-                authForm.classList.add('hidden');
-                summaryBox.classList.add('hidden');
-                receiptState.classList.remove('hidden');
-                document.getElementById('modalBadge').textContent = '24/7 Support Desk';
-                document.getElementById('modalTitle').textContent = 'Ticket Received';
-                document.getElementById('modalSubtitle').textContent = 'Our Uganda support team has logged your inquiry.';
-                document.getElementById('receiptHeading').textContent = `Webale nnyo, ${contactName || 'Investor'}!`;
-                document.getElementById('receiptMessage').textContent = `A specialist in Kampala will reach out to ${prefillPhone || 'your MTN MoMo number'} within 5 minutes.`;
-                document.getElementById('receiptRef').textContent = `TICKET: UG-SUP-${Math.floor(100000 + Math.random() * 900000)}`;
-                modal.classList.remove('hidden');
-                return;
-            }
-
-            authForm.classList.remove('hidden');
-            receiptState.classList.add('hidden');
-
-            if (mode === 'invest' && amount) {
-                const multiplier = getMultiplierForAmount(amount);
-                document.getElementById('modalBadge').textContent = 'MTN MoMo Uganda Deposit';
-                document.getElementById('modalTitle').textContent = 'Confirm UGX Investment';
-                document.getElementById('modalSubtitle').textContent = 'Verify your Uganda MTN MoMo line to trigger the *165# push prompt.';
-                document.getElementById('summaryAction').textContent = 'Mobile Money Deposit';
-                document.getElementById('summaryTier').textContent = tier || 'Investment Plan';
-                document.getElementById('summaryAmount').textContent = formatUGX(amount);
-                document.getElementById('summaryReturn').textContent = formatUGX(amount * multiplier);
-                document.getElementById('modalSubmitBtn').textContent = `Pay ${formatUGX(amount)} via MoMo`;
-                summaryBox.classList.remove('hidden');
-                returnRow.classList.remove('hidden');
-            } else if (mode === 'withdraw' && amount) {
-                document.getElementById('modalBadge').textContent = 'MTN MoMo Uganda Withdrawal';
-                document.getElementById('modalTitle').textContent = 'Authorize MoMo Payout';
-                document.getElementById('modalSubtitle').textContent = 'Confirm your registered line to dispatch your UGX payout.';
-                document.getElementById('summaryAction').textContent = 'Direct Wallet Withdrawal';
-                document.getElementById('summaryTier').textContent = tier || 'Instant Payout';
-                document.getElementById('summaryAmount').textContent = formatUGX(amount);
-                document.getElementById('modalSubmitBtn').textContent = `Withdraw ${formatUGX(amount)}`;
-                summaryBox.classList.remove('hidden');
-                returnRow.classList.add('hidden');
-            } else {
-                document.getElementById('modalBadge').textContent = 'Investor Gateway';
-                document.getElementById('modalTitle').textContent = 'Sign In to Your MoMo Account';
-                document.getElementById('modalSubtitle').textContent = 'Enter your registered Uganda MTN MoMo line (077 / 078 / 076) and access PIN.';
-                document.getElementById('modalSubmitBtn').textContent = 'Sign In to Dashboard';
-                summaryBox.classList.add('hidden');
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        /**
-         * Submit modal authorization and show interactive receipt confirmation
-         */
-        function submitPortalModal(event) {
-            event.preventDefault();
-            const phone = document.getElementById('modalPhoneInput').value.trim();
-            const authForm = document.getElementById('modalAuthForm');
-            const receiptState = document.getElementById('modalReceiptState');
-            const refCode = `UG-MOMO-${Math.floor(100000 + Math.random() * 900000)}`;
-
-            authForm.classList.add('hidden');
-            receiptState.classList.remove('hidden');
-            document.getElementById('receiptRef').textContent = `REF: ${refCode}`;
-
-            if (currentModalContext.mode === 'invest') {
-                document.getElementById('receiptHeading').textContent = 'MoMo Push Prompt Sent!';
-                document.getElementById('receiptMessage').textContent = `Check handset ${phone} and enter your MTN MoMo PIN to authorize ${formatUGX(currentModalContext.amount)}.`;
-            } else if (currentModalContext.mode === 'withdraw') {
-                document.getElementById('receiptHeading').textContent = 'Withdrawal Queued!';
-                document.getElementById('receiptMessage').textContent = `Your payout of ${formatUGX(currentModalContext.amount)} is being dispatched to MTN MoMo Uganda line ${phone}.`;
-            } else {
-                document.getElementById('receiptHeading').textContent = 'Session Verified!';
-                document.getElementById('receiptMessage').textContent = `Authenticated for Uganda MTN MoMo line ${phone}. You may now select any UGX tier or request a payout.`;
-            }
-        }
-
-        /**
-         * Close portal modal
-         */
-        function closePortalModal() {
-            document.getElementById('portalModal').classList.add('hidden');
-        }
-
-        // Close modal when clicking outside the dialog card
-        document.getElementById('portalModal').addEventListener('click', function (e) {
-            if (e.target === this) {
-                closePortalModal();
-            }
-        });
 
         // Initialize default calculator state on page load
         renderCalculation(600000);
